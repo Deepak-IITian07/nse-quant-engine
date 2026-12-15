@@ -65,29 +65,47 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Running the Backtest
+## Running the Pipeline
 
-The CLI reads historical market data from the SQLite database at `data/market_data.db`.
+### 1. Fetch market data
 
-Run the default momentum strategy:
+Fetch the predefined Nifty 20 ticker list:
 
 ```bash
-python cli.py
+python cli.py fetch --tickers nifty20 --start 2019-01-01
+```
+
+You can also provide custom tickers:
+
+```bash
+python cli.py fetch --tickers RELIANCE.NS,TCS.NS --start 2019-01-01
+```
+
+### 2. Validate market data
+
+```bash
+python cli.py validate
+```
+
+This checks stored data quality and generates validation reports.
+
+### 3. Run a backtest
+
+Run the momentum strategy:
+
+```bash
+python cli.py backtest --strategy momentum --cost-bps 10
 ```
 
 Run the SMA crossover strategy:
 
 ```bash
-python cli.py --strategy sma
-```
-
-Specify transaction costs:
-
-```bash
-python cli.py --strategy momentum --cost-bps 15
+python cli.py backtest --strategy sma --cost-bps 10
 ```
 
 Available strategies: `momentum`, `sma`.
+
+Backtest results and equity curve plots are saved in the `reports/` directory.
 
 ## Sample Backtest Results
 

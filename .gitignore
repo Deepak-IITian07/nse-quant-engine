@@ -17,6 +17,7 @@ __pycache__/
 # Database files
 data/market_data.db
 data/*.db
+data/raw/
 
 *.db
 *.sqlite

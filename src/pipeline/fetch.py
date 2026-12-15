@@ -65,14 +65,17 @@ def fetch_ticker(
     return df
 
 
-def fetch_multiple(tickers: list[str]) -> pd.DataFrame:
+def fetch_multiple(
+    tickers: list[str],
+    start: str = "2018-01-01",
+) -> pd.DataFrame:
     """Fetch and combine data for multiple tickers."""
 
     frames = []
 
     for ticker in tickers:
         try:
-            frames.append(fetch_ticker(ticker))
+            frames.append(fetch_ticker(ticker, start=start))
         except Exception as error:
             print(f"Failed: {ticker} - {error}")
 
